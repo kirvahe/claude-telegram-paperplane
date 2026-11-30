@@ -779,6 +779,8 @@ def register_view_images(rt):
             message_ids: IDs of the messages to show. Each album item is its own message
                 (media_info.album groups them): list every one you need.
             size: "preview" (up to 800 px) or "full" (up to 1280 px, for small text).
+                Telegram keeps the still preview of a video or GIF at about 320 px, so
+                "full" gives it no more detail.
             sheet: True returns one contact sheet of up to 12 small images, each cell labelled
                 with its message ID, instead of up to 6 separate images.
 

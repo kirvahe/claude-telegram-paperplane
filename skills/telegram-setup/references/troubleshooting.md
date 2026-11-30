@@ -25,6 +25,7 @@ Before the kit is installed, use the copy in their folder (`bash ~/Downloads/tel
 | Symptom | Fix |
 |---|---|
 | No `tg_…` tools in Claude | Claude must be quit with ⌘Q, not just closed, and reopened. Then `bash ~/.claude-telegram/setup.sh doctor`. In Claude → Settings → Developer, each `tg_…` entry shows its error. |
+| After an update, a new tool is there but the others act as before (for example, no `media_info` in records) | Claude Desktop keeps its own `tg_…` processes, and its Code sessions use them for every tool those processes have. Quit Claude with ⌘Q (closing the window is not enough) and reopen it. |
 | Doctor: "Keychain item … missing" / "login stored" ✗ | `bash ~/.claude-telegram/setup.sh login` |
 | Doctor: "Telegram refused the login", or the login was ended under Devices | `bash ~/.claude-telegram/setup.sh login --again`. With hosting on, it restarts the background connectors on the new login. |
 | Doctor: "setup.sh changed these entries after Claude Desktop started" | ⌘Q and reopen Claude. |

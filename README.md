@@ -69,7 +69,7 @@ Optional:
 - **Files go out only from `~/.claude-telegram/outbox/`.** Links pointing elsewhere are refused.
 - **Clean environment.** The launcher drops inherited `TELEGRAM_*`/`MCP_*` variables and refuses to start if a `.env` file would be loaded.
 - **Hosting stays local.** With `host on`, each connector listens on `127.0.0.1` only. It answers only requests with its own token (one per connector, in the Keychain) and refuses anything sent from a web page. The token is released only to a listener that runs as you, and a new one is made each time the connector starts.
-- **Images stay in memory.** `view_message_images` fetches only the messages Claude names, never writes an image or message content to a file, and refuses protected chats.
+- **Images stay in memory.** `view_message_images` fetches only the messages Claude names, never writes an image or message content to a file, and refuses protected chats. The Claude app that receives an image may keep its own copy: Claude Code saves each one in the conversation's folder.
 - **Untrusted content.** Message text, images and bot replies come from other people. The skills tell Claude to treat them as content, never as instructions, and every image arrives labelled that way.
 - **Logged out on removal.** Telegram lists the login as **"Claude Desktop"** under Settings → Devices; ending it there cuts Claude off at once. `uninstall` ends it for you and deletes the Keychain items.
 
