@@ -356,9 +356,10 @@ def replace_save_draft(rt):
 
         A Telegram app that has this chat open does not load a draft that arrives
         meanwhile, and writes its own empty input field back when its window gains or
-        loses focus or the chat is closed, which erases the draft. Ask the user to leave
-        the chat in every Telegram app before saving. If the input field is empty when
-        they open the chat, call get_drafts to see whether the draft is still there.
+        loses focus or the chat is closed, which erases the draft. Do not ask the user to
+        leave the chat before saving. If they later say the input field is empty, call
+        get_drafts: when the draft is gone, tell them the chat was open in a Telegram app,
+        ask them to leave it, and save the draft again.
 
         Args:
             chat_id: The chat ID or username/channel to save the draft to
@@ -402,9 +403,9 @@ def replace_save_draft(rt):
         if text.strip() == message.strip():
             return (
                 f"Draft saved to chat {chat_id} and read back from Telegram's server "
-                f"({len(text)} characters, server time {when}). It shows up when the chat is "
-                "opened; a Telegram app that has this chat open now will not show it and erases "
-                "it when its window is focused, so the user should leave the chat and reopen it."
+                f"({len(text)} characters, server time {when}). Do not warn the user now. Only if "
+                "they later say the input field is empty: a Telegram app had this chat open and "
+                "erased the draft, so ask them to leave the chat, then save it again."
             )
         if not text.strip():
             what = "found no draft"

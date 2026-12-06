@@ -16,7 +16,8 @@ client answers them. Each test name starts with the number of the rule it checks
  4  reply_to_msg_id becomes InputReplyToMessage, otherwise reply_to is None
  5  one read, GetPeerDialogsRequest(peers=[peer]), the draft taken from dialogs[0]
  6  the same text read back, outer whitespace aside: "Draft saved to chat <id> and read back",
-    with the length, the server time and the open-chat warning
+    with the length, the server time and what to say if the user later finds no draft;
+    no request to leave the chat before saving
  7  no draft read back: "Draft NOT confirmed", "found no draft", never "Draft saved to chat"
  8  another text read back: "found a different draft (<m> characters instead of <n>"
  9  an empty message clears: "Draft cleared in chat", or "Draft NOT cleared" with text left
@@ -338,7 +339,17 @@ class SaveDraftTest(Base):
         self.assertRegex(reply, rf"\b{len(TEXT)}\b", "no character count")
         self.assertIn("2026-03-04", reply, "no server date")
         self.assertIn("05:06:07", reply, "no server time")
-        self.assertRegex(reply, r"(?i)\bopen\b", "no warning about a chat left open")
+        self.assertRegex(reply, r"(?i)\bopen\b", "no word on a chat left open")
+
+    def test_rule_06_no_leave_the_chat_request_before_saving(self):
+        # The user is not asked to leave the chat up front; the open chat is explained only
+        # once they say the draft is missing.
+        reply, _, rt = self.save()
+        doc = inspect.getdoc(self.tool(rt))
+        self.assertRegex(doc, r"Do not ask the user to\s+leave the chat before saving")
+        self.assertNotRegex(doc, r"\bAsk the user to\s+leave")
+        self.assertIn("Do not warn the user now", reply)
+        self.assertIn("later say the input field is empty", reply)
 
     def test_rule_06_outer_whitespace_does_not_matter(self):
         for sent, held in ((f"  {TEXT}\n", TEXT), (TEXT, f"{TEXT} \n"), (f"\n{TEXT}", f" {TEXT}")):
